@@ -6,7 +6,9 @@ const HomeLayout = () => {
     return (
         <>
             <Navbar />
-            <Outlet />
+            <main className="max-w-[1280px] mx-auto p-7">
+                <Outlet />
+            </main>
             <Footer />
         </>
     );
