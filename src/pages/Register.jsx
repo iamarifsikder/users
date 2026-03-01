@@ -1,7 +1,13 @@
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import auth from "../firebase/Firebase";
+import { useNavigate } from "react-router-dom";
+import { useAuthContext } from "../context/AuthContext";
+import { useEffect } from "react";
 
 const Register = () => {
+
+    const navigate = useNavigate();
+    const { currentUser } = useAuthContext();
 
     const hangleRegister = async (e) => {
         e.preventDefault();
@@ -32,13 +38,18 @@ const Register = () => {
                 })
             });
 
-            const data = await response.json();
-            console.log(data)
+            await response.json();
         }
         catch (error) {
             console.log(error.message)
         }
     }
+
+    useEffect(() => {
+        if (currentUser?.uid) {
+            navigate('/')
+        }
+    }, [currentUser, navigate])
 
     return (
         <div className="max-w-[650px] mx-auto">

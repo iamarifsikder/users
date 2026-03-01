@@ -1,16 +1,24 @@
 import { signInWithEmailAndPassword } from "firebase/auth";
 import auth from "../firebase/Firebase";
+import { useNavigate } from "react-router-dom";
+import { useAuthContext } from "../context/AuthContext";
+import { useEffect } from "react";
 
 const Login = () => {
+    const navigate = useNavigate();
+    const { currentUser } = useAuthContext();
+
+    useEffect(() => {
+        if (currentUser?.uid) {
+            navigate('/')
+        }
+    }, [currentUser, navigate])
 
     const handleLogin = e => {
         e.preventDefault();
         const formData = new FormData(e.target);
 
         signInWithEmailAndPassword(auth, formData.get('email'), formData.get('password'))
-            .then((userCredential) => {
-                console.log(userCredential.user)
-            })
             .catch(error => {
                 console.log(error.message)
             })

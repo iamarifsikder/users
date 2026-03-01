@@ -1,8 +1,40 @@
-import { Link, useLoaderData } from "react-router-dom";
+import { Link, useLoaderData, useNavigate, useRevalidator } from "react-router-dom";
+import { useAuthContext } from "../context/AuthContext";
+import { useEffect } from "react";
 
 const Home = () => {
     const users = useLoaderData();
+
     // console.log(users);
+    const { currentUser, loading } = useAuthContext();
+    const navigate = useNavigate();
+    const { revalidate } = useRevalidator();
+
+    useEffect(() => {
+        if (!currentUser && !loading) {
+            navigate('/login')
+        }
+    }, [currentUser, navigate, loading])
+
+    const handleDelete = async (id) => {
+        console.log(id)
+        try {
+            await fetch(`http://localhost:3000/users/delete/${id}`, {
+                method: 'DELETE'
+            })
+                .then(res => res.json())
+                .then(data => console.log(data))
+        }
+        catch (error) {
+            console.log(error.message)
+        }
+        revalidate();
+    }
+
+    if (users == 0) {
+        return <h1>No users found</h1>
+    }
+
     return (
         <div>
             <div className="overflow-x-auto">
@@ -40,8 +72,8 @@ const Home = () => {
                                 <td>{user.phone}</td>
                                 <th>
                                     <Link to={`/users/${user._id}`} className="btn btn-ghost btn-xs">view</Link>
-                                    <Link to={`/users/${user._id}`} className="btn btn-ghost btn-xs">edit</Link>
-                                    <Link to={`/users/${user._id}`} className="btn btn-error btn-xs">delete</Link>
+                                    <button className="btn btn-ghost btn-xs">edit</button>
+                                    <button onClick={() => handleDelete(user._id)} className="btn btn-error btn-xs">delete</button>
                                 </th>
                             </tr>
                         ))}
