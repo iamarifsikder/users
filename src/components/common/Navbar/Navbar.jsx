@@ -5,6 +5,7 @@ import auth from "../../../firebase/Firebase";
 
 const Navbar = () => {
     const { currentUser } = useAuthContext();
+    // console.log(currentUser)
 
     const hangleLogout = async () => {
         await signOut(auth)
@@ -37,7 +38,6 @@ const Navbar = () => {
                 <div className="navbar-center hidden lg:flex">
                     <ul className="menu menu-horizontal px-1">
                         <li><NavLink className="font-medium text-sm" to="/">Home</NavLink></li>
-                        <li><NavLink className="font-medium text-sm" to="/users">Users</NavLink></li>
                         {
                             !currentUser?.uid && <li><NavLink className="font-medium text-sm" to="/register">Register</NavLink></li>
                         }

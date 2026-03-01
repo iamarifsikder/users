@@ -13,11 +13,30 @@ export const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                element: <Home />
+                element: <Home />,
+                loader: async () => {
+                    try {
+                        const response = await fetch("http://localhost:3000/users/get-all");
+                        const data = await response.json();
+                        return data;
+                    } catch (error) {
+                        console.log(error);
+                        return [];
+                    }
+                },
             },
             {
-                path: "/users",
-                element: <Users />
+                path: "/users/:id",
+                element: <Users />,
+                loader: async ({ params }) => {
+                    try {
+                        const response = await fetch(`http://localhost:3000/users/get-one/${params.id}`);
+                        return await response.json();
+                    } catch (error) {
+                        console.log(error);
+                        return [];
+                    }
+                },
             },
             {
                 path: "/login",

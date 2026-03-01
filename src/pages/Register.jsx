@@ -25,11 +25,15 @@ const Register = () => {
                 },
                 body: JSON.stringify({
                     ...userData,
-                    uid: firebaseUser.uid
+                    uid: firebaseUser.uid,
+                    createdAt: firebaseUser.metadata.creationTime,
+                    lastSignIn: firebaseUser.metadata.lastSignInTime,
+                    role: 'user'
                 })
             });
 
             const data = await response.json();
+            console.log(data)
         }
         catch (error) {
             console.log(error.message)
